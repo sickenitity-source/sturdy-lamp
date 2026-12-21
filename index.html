@@ -1,62 +1,447 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050b13"><title>NANOFORGE | Nanite Assembly System</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NANOFORGE | Nanobot Assembly System</title>
 <style>
-:root{--bg:#050b13;--panel:rgba(10,22,35,.88);--line:rgba(67,221,255,.22);--cyan:#53e8ff;--muted:#8ca8b8;--green:#75ffc5;--red:#ff718b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 38%,#10283a 0%,#07111d 42%,#03070d 100%);color:#e8f8ff;font:14px/1.45 Inter,Segoe UI,Arial,sans-serif;min-height:100vh;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(65,200,235,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(65,200,235,.09) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 85%)}header{height:74px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;background:rgba(3,10,17,.72);backdrop-filter:blur(12px);position:relative;z-index:2}.brand{display:flex;gap:12px;align-items:center}.logo{width:38px;height:38px;border:1px solid var(--cyan);border-radius:11px;display:grid;place-items:center;color:var(--cyan);font-size:21px;box-shadow:0 0 22px #53e8ff30}.brand strong{letter-spacing:3px;font-size:17px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px}.status{color:var(--green);font-size:11px;letter-spacing:1.5px}.layout{max-width:1500px;margin:auto;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px}.stage-wrap{min-width:0}.stage-head{display:flex;justify-content:space-between;align-items:center;margin:0 2px 12px}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:2px}.stage-head h1{font-size:17px;letter-spacing:2px;margin:3px 0}.chip{border:1px solid var(--line);border-radius:20px;padding:6px 10px;color:var(--muted);font-size:10px}.stage{height:min(66vh,650px);min-height:390px;position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#15364b 0%,#091927 42%,#040b13 100%);box-shadow:0 18px 70px #0008,inset 0 0 60px #48dfff0b}.stage canvas{width:100%;height:100%;display:block}.overlay{position:absolute;pointer-events:none;color:#8cb7c8;font-size:10px;letter-spacing:1.5px}.tl{top:16px;left:18px}.tr{top:16px;right:18px;text-align:right}.bl{bottom:16px;left:18px}.br{bottom:16px;right:18px;text-align:right}.scanline{position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 49.8%,#6eeaff0b 50%,transparent 50.2%);background-size:100% 7px;opacity:.4}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px}.stat{padding:12px 15px}.stat label{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px}.stat strong{display:block;font-size:19px;margin-top:3px;color:#e9fbff}.stat strong span{font-size:10px;color:var(--muted);font-weight:400}.side{display:flex;flex-direction:column;gap:12px}.panel{padding:15px}.panel h2{font-size:11px;letter-spacing:1.8px;margin:0 0 13px;color:var(--cyan)}.capacity{font-size:25px;font-weight:700;letter-spacing:1px}.capacity small{font-size:11px;color:var(--muted);font-weight:400}.bar{height:6px;border-radius:10px;background:#1a3040;margin:10px 0 6px;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#1c8fb8,#63f3ff);box-shadow:0 0 14px #53e8ff}.subrow{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.fieldlabel{display:flex;justify-content:space-between;color:#a9c2ce;font-size:11px;margin:12px 0 7px}.fieldlabel b{color:#effcff;font-weight:600}input,select{width:100%;background:#07131f;color:#e9fbff;border:1px solid #24495d;border-radius:8px;padding:10px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #53e8ff18}input[type=range]{padding:0;accent-color:var(--cyan);border:0;box-shadow:none}.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.quick button{padding:7px 2px;font-size:10px}.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}button{border:1px solid #286079;background:linear-gradient(180deg,#123347,#0a1b29);color:#dffaff;border-radius:8px;padding:10px 12px;font-weight:650;font-size:11px;letter-spacing:.4px;cursor:pointer;transition:.15s}button:hover{border-color:var(--cyan);filter:brightness(1.2);box-shadow:0 0 16px #53e8ff20}button.primary{background:linear-gradient(120deg,#087b9c,#12506b);border-color:#55e6ff;color:white}button.warn{border-color:#744154;color:#ffb5c3;background:#281421}button:disabled{opacity:.4;cursor:not-allowed}.catalog-tools{display:grid;grid-template-columns:1fr 110px;gap:7px}.catalog{max-height:240px;overflow:auto;margin-top:9px;display:grid;gap:5px;padding-right:3px}.item{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:8px 9px;background:#081723;border:1px solid #1b3b4c;border-radius:7px;color:#cce6ef;font-size:10px}.item.active{border-color:var(--cyan);background:#0c2b3b;color:white;box-shadow:inset 3px 0 var(--cyan)}.item small{color:#7195a7;font-size:9px}.note{font-size:10px;color:#829eae;line-height:1.5;margin:9px 0 0}.footer{text-align:center;color:#537183;font-size:9px;letter-spacing:1.3px;padding:0 10px 20px}.toast{position:absolute;left:50%;bottom:45px;transform:translateX(-50%);padding:9px 14px;background:#071b28;border:1px solid #48dfff70;border-radius:8px;color:#c9f8ff;font-size:11px;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}.toast.show{opacity:1}@media(max-width:900px){.layout{grid-template-columns:1fr;padding:14px}.side{display:grid;grid-template-columns:1fr 1fr}.catalog-panel{grid-column:1/-1}.stage{height:55vh}}@media(max-width:560px){header{padding:0 14px}.layout{padding:10px}.side{display:flex}.stage{min-height:340px}.stats{gap:6px}.stat{padding:9px}.stat strong{font-size:16px}.status{font-size:9px}}
-</style></head>
-<body>
-<header><div class="brand"><div class="logo">✣</div><div><strong>NANOFORGE</strong><small>MOLECULAR ASSEMBLY INTERFACE</small></div></div><div class="status">● SYSTEM ONLINE&nbsp; / &nbsp;LOCAL MODE</div></header>
-<main class="layout"><section class="stage-wrap"><div class="stage-head"><div><div class="eyebrow">CONSTRUCTION CHAMBER / 01</div><h1>NANITE SWARM VISUALIZER</h1></div><div class="chip" id="modeChip">IDLE · VAULT SEALED</div></div><div class="stage"><canvas id="scene"></canvas><div class="overlay tl">NANITE FIELD // LIVE</div><div class="overlay tr" id="topReadout">PARTICLES: 0<br>FIELD: STANDBY</div><div class="overlay bl">DRAG TO ROTATE · SCROLL TO ZOOM</div><div class="overlay br">NANOFORGE OS v1.0</div><div class="scanline"></div><div class="toast" id="toast"></div></div><div class="stats"><div class="stat"><label>ACTIVE NANOBOTS</label><strong id="activeStat">0 <span>/ 5,000</span></strong></div><div class="stat"><label>SELECTED BLUEPRINT</label><strong id="blueprintStat">None</strong></div><div class="stat"><label>ASSEMBLY STATUS</label><strong id="stateStat">Standby</strong></div></div></section>
-<aside class="side"><section class="panel"><h2>▣ VIRTUAL STORAGE VAULT</h2><div class="capacity">10,000,000 <small>nanobots</small></div><div class="bar"><i></i></div><div class="subrow"><span>VIRTUAL INVENTORY</span><span>100% AVAILABLE</span></div><div class="fieldlabel"><span>Withdraw nanobots</span><b id="amountLabel">2,000</b></div><input id="amount" type="range" min="100" max="5000" step="100" value="2000"><input id="amountNumber" type="number" min="100" max="5000" step="100" value="2000" style="margin-top:8px"><div class="quick"><button data-amount="500">500</button><button data-amount="1000">1K</button><button data-amount="2500">2.5K</button><button data-amount="5000">5K</button></div><div class="btnrow"><button class="primary" id="withdraw">↓ WITHDRAW</button><button id="return">↑ RETURN ALL</button></div><p class="note">10 million units are stored virtually. Only up to 5,000 are drawn in the live scene to keep rendering manageable.</p></section>
-<section class="panel"><h2>◈ ASSEMBLY CONTROL</h2><div class="fieldlabel"><span>Nanite particle size</span><b id="sizeLabel">2.2 px</b></div><input id="particleSize" type="range" min="1" max="5" step="0.2" value="2.2"><div class="fieldlabel"><span>Swarm color</span><b>PHOTON CYAN</b></div><select id="color"><option value="cyan">Photon cyan</option><option value="blue">Plasma blue</option><option value="green">Bio green</option><option value="amber">Solar amber</option><option value="violet">Ion violet</option></select><div class="btnrow"><button class="primary" id="assemble">✦ ASSEMBLE</button><button id="disperse">✧ DISPERSE</button></div><div class="btnrow"><button id="pause">Ⅱ PAUSE</button><button id="reset">↺ RESET FIELD</button></div></section>
-<section class="panel catalog-panel"><h2>⌘ BLUEPRINT DATABASE <span style="color:#789aaa;font-weight:400">/ 1,500 DESIGNS</span></h2><div class="catalog-tools"><input id="search" placeholder="Search blueprints…"><select id="category"><option value="all">All types</option><option>Vehicles</option><option>Space</option><option>Nature</option><option>Animals</option><option>Architecture</option><option>Technology</option><option>Fantasy</option><option>Objects</option><option>Abstract</option></select></div><div class="catalog" id="catalog"></div><p class="note" id="catalogCount">Showing 0 of 1,500 blueprints. Select a design, withdraw nanobots, then assemble.</p></section></aside></main><div class="footer">NANOFORGE IS A LOCAL VISUAL SIMULATION · NO EXTERNAL AI OR API REQUIRED</div>
-<script>
-(()=>{'use strict';
-const $=id=>document.getElementById(id), canvas=$('scene'),ctx=canvas.getContext('2d',{alpha:true});
-const MAX=5000,VAULT=10000000,STORE='nanoforge_inventory_v1';let inventory=Number(localStorage.getItem(STORE));if(!Number.isFinite(inventory)||inventory<0||inventory>VAULT)inventory=VAULT;
-let active=0,particles=[],targets=[],selected=null,paused=false,assembled=false,progress=1,rotation=0,tilt=0.16,zoom=1,last=0,raf=0,particleSize=2.2,color='cyan',drag=null;
-const colors={cyan:['#a9f8ff','#53e8ff','#168ebc'],blue:['#c2d9ff','#5b9dff','#3155d5'],green:['#c3ffe3','#62ffc0','#169b76'],amber:['#fff0bb','#ffc45b','#bd7624'],violet:['#f0d5ff','#bd83ff','#7144c8']};
-const categories={Vehicles:['Sports Car','Racing Car','Electric Sedan','Armored Truck','Cargo Truck','City Bus','Bullet Train','Motorcycle','Hover Bike','Futuristic Van'],Space:['Planet','Ringed Planet','Moon','Asteroid','Comet','Rocket','Space Shuttle','Satellite','Space Station','Galaxy'],Nature:['Rose','Sunflower','Tulip','Lotus','Oak Tree','Pine Tree','Palm Tree','Mushroom','Coral','Leaf'],Animals:['Butterfly','Eagle','Owl','Parrot','Dolphin','Shark','Whale','Turtle','Wolf','Dragonfly'],Architecture:['Modern House','Skyscraper','Castle','Lighthouse','Bridge','Temple','Stadium','Space Colony','Pyramid','Windmill'],Technology:['Robot','Android','Laptop','Desktop Computer','Smartphone','Microchip','Drone','Server Rack','Headphones','Camera'],Fantasy:['Dragon','Phoenix','Unicorn','Magic Staff','Crystal','Wizard Tower','Floating Island','Fairy House','Griffin','Enchanted Tree'],Objects:['Crown','Sword','Key','Clock','Book','Bottle','Vase','Chair','Table','Lantern'],Abstract:['Torus Knot','Double Helix','Geometric Heart','Mobius Loop','Crystal Cluster','Orbital Rings','Sculpture','Fractal Star','Waveform','Polyhedron']};
-const modifiers=['','Miniature ','Giant ','Crystal ','Futuristic ','Stealth ','Golden ','Neon ','Ancient ','Quantum ','Reinforced ','Holographic ','Carbon-Fiber ','Royal ','Explorer ','Prototype ','Celestial '];
-let catalogue=[];for(const [cat,names] of Object.entries(categories)){for(const base of names){for(const mod of modifiers){catalogue.push({name:(mod+base).trim(),cat});}}} // 1,530 generated; choose exactly 1,500 evenly across all categories
-if(catalogue.length>1500){const chosen=[];for(let i=0;i<1500;i++)chosen.push(catalogue[Math.floor(i*catalogue.length/1500)]);catalogue=chosen;}
-function renderCatalog(){const q=$('search').value.trim().toLowerCase(),cat=$('category').value;const found=catalogue.filter(x=>(cat==='all'||x.cat===cat)&&x.name.toLowerCase().includes(q));const shown=found.slice(0,100);$('catalog').innerHTML='';for(const item of shown){const b=document.createElement('button');b.className='item'+(selected?.name===item.name?' active':'');b.innerHTML='<span>'+item.name+'</span><small>'+item.cat.toUpperCase()+'</small>';b.onclick=()=>{selected=item;renderCatalog();$('blueprintStat').textContent=item.name;$('modeChip').textContent='BLUEPRINT SELECTED';toast(item.name+' selected');};$('catalog').appendChild(b);}$('catalogCount').textContent=`Showing ${shown.length} of ${found.length} matching blueprints (${catalogue.length} total).`;}
-function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2100);}
-function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.6);canvas.width=Math.max(1,Math.floor(r.width*d));canvas.height=Math.max(1,Math.floor(r.height*d));ctx.setTransform(d,0,0,d,0,0);}new ResizeObserver(resize).observe(canvas);resize();
-function randSphere(){const a=Math.random()*Math.PI*2,z=Math.random()*2-1,r=150+Math.random()*100,s=Math.sqrt(1-z*z);return [Math.cos(a)*s*r,Math.sin(a)*s*r,z*r];}
-function makeParticles(n){particles=Array.from({length:n},()=>({p:randSphere(),from:null,to:null,seed:Math.random()*1000}));active=n;assembled=false;progress=1;setStats();}
-function point(x,y,z=0){return [x,y,z];}
-function shapePoints(item,n){const name=item?.name||'Abstract Orb',base=name.toLowerCase();let pts=[];const add=(x,y,z=0)=>pts.push(point(x,y,z));const line=(x1,y1,x2,y2,count)=>{for(let i=0;i<count;i++){let t=i/count;add(x1+(x2-x1)*t,y1+(y2-y1)*t,(Math.random()-.5)*15);}};
-// Build recognisable silhouettes with deterministic procedural point sampling.
-for(let i=0;i<n;i++){let t=i/n,a=Math.random()*Math.PI*2,u=Math.random()*2-1,v=Math.sqrt(1-u*u),r=Math.sqrt(Math.random());let x=0,y=0,z=(Math.random()-.5)*25;
-if(/car|sedan|truck|bus|van/.test(base)){const wheel=i%Math.max(1,Math.floor(n/18))<Math.max(1,Math.floor(n/18)*.22);x=(Math.random()-.5)*250;y=wheel?-48+(Math.random()-.5)*25:(Math.random()-.5)*65+(Math.random()<.2?35:0);z=(Math.random()-.5)*65;if(wheel){const side=Math.random()<.5?-1:1;x=(Math.random()-.5)*165; y=-55+Math.cos(a)*19;z=side*32+Math.sin(a)*19;}}
-else if(/planet|moon|asteroid|orb|crystal|polyhedron/.test(base)){let rr=90*Math.cbrt(Math.random());x=rr*v*Math.cos(a);y=rr*v*Math.sin(a);z=rr*u;}
-else if(/rocket|shuttle|missile/.test(base)){let yy=(Math.random()-.5)*230;x=(Math.random()-.5)*(yy>55?22:yy< -75?12:65);y=yy;z=(Math.random()-.5)*(yy>55?22:yy< -75?12:60);}
-else if(/flower|rose|sunflower|tulip|lotus/.test(base)){let petal=i%5,a2=(petal/5)*Math.PI*2+t*25,rr=28+Math.random()*60;x=Math.cos(a2)*rr;y=Math.sin(a2)*rr+20;z=(Math.random()-.5)*22;if(i%8===0){x=(Math.random()-.5)*9;y=-20-Math.random()*115;z=0;}}
-else if(/tree|mushroom|windmill/.test(base)){if(Math.random()<.34){x=(Math.random()-.5)*18;y=20+Math.random()*130;}else{let rr=85*Math.sqrt(Math.random());x=Math.cos(a)*rr;y=-35-Math.sin(a)*rr*.8;z=(Math.random()-.5)*60;}}
-else if(/butterfly|eagle|owl|parrot|bird|phoenix|dragonfly/.test(base)){let wing=Math.random()<.5?-1:1;x=wing*(20+Math.random()*115);y=(Math.random()-.5)*105*(1-Math.abs(x)/150);z=(Math.random()-.5)*30;if(i%9===0){x=(Math.random()-.5)*25;y=(Math.random()-.5)*90;}}
-else if(/fish|shark|whale|dolphin|turtle|wolf|dragon|unicorn|griffin/.test(base)){x=(Math.random()-.5)*210;y=Math.sin(x/65)*35+(Math.random()-.5)*32;z=(Math.random()-.5)*45;if(i%5===0){x=105+Math.random()*48;y=(Math.random()-.5)*75;}}
-else if(/house|castle|tower|skyscraper|pyramid|temple|stadium|colony|lighthouse/.test(base)){x=(Math.random()-.5)*175;y=(Math.random()-.5)*170;z=(Math.random()-.5)*90;if(Math.random()<.15)y=-90;}
-else if(/robot|android/.test(base)){let section=Math.random();x=(Math.random()-.5)*(section<.25?80:section<.7?115:65);y=section<.25?-70+Math.random()*50:section<.7?-10+Math.random()*105:100+Math.random()*45;z=(Math.random()-.5)*55;}
-else if(/sword|staff|key|microchip|book|laptop|computer|phone|camera|headphone|server|clock|crown|chair|table|bottle|vase|lantern/.test(base)){x=(Math.random()-.5)*150;y=(Math.random()-.5)*190;z=(Math.random()-.5)*55;if(/sword|staff|key/.test(base))x=(Math.random()-.5)*25;}
-else{let rr=70+30*Math.sin(t*35);x=Math.cos(a)*rr;y=Math.sin(a)*rr;z=(Math.random()-.5)*90;}
-add(x,y,z);
+*{box-sizing:border-box}
+body{margin:0;background:#050a12;color:#d9faff;font-family:Arial,sans-serif;overflow:hidden}
+#app{display:grid;grid-template-columns:310px 1fr;height:100vh}
+aside{background:#081522;border-right:1px solid #123b50;padding:20px;overflow-y:auto}
+h1{font-size:25px;letter-spacing:4px;color:#5deaff;margin:0 0 5px}
+.sub{font-size:10px;color:#6b9dad;letter-spacing:3px;margin-bottom:25px}
+h3{font-size:12px;color:#65dfff;letter-spacing:2px;margin:22px 0 10px}
+.stat{background:#0c2030;border:1px solid #17455c;padding:13px;border-radius:8px;margin-bottom:10px}
+.stat small{display:block;color:#7ca9b9;font-size:10px;letter-spacing:1px}
+.stat strong{display:block;font-size:22px;margin-top:6px;color:#7df4ff}
+input,select,button{width:100%;padding:11px;margin:5px 0;background:#0b1c2a;color:#d9faff;border:1px solid #20536b;border-radius:6px}
+button{cursor:pointer;font-weight:bold;letter-spacing:1px}
+button:hover{background:#123b50;border-color:#5deaff}
+.primary{background:#07546b;border-color:#21cbea}
+.danger{border-color:#87434d;color:#ff9eaa}
+label{font-size:11px;color:#8bb6c4;display:block;margin-top:10px}
+#stage{position:relative;min-width:0;background:radial-gradient(ellipse at 50% 45%,#102c3b 0%,#07121e 45%,#03070d 100%)}
+canvas{display:block;width:100%;height:100%}
+#top{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;pointer-events:none;font-size:11px;letter-spacing:2px;color:#6deaff}
+#message{position:absolute;bottom:20px;left:20px;background:#071722dd;border:1px solid #20536b;padding:12px 16px;border-radius:7px;color:#8deeff;font-size:12px}
+#catalogue{max-height:170px;overflow:auto;border:1px solid #173e52;border-radius:6px}
+.item{padding:9px;font-size:12px;border-bottom:1px solid #163244;cursor:pointer}
+.item:hover,.item.selected{background:#12435a;color:#fff}
+#count{font-size:11px;color:#83aebb;margin:8px 0}
+@media(max-width:750px){
+#app{grid-template-columns:1fr;grid-template-rows:46vh 54vh}
+aside{grid-row:2;padding:12px}
+#stage{grid-row:1}
 }
-return pts;}
-function assemble(){if(!active){toast('Withdraw nanobots first');return;}if(!selected){toast('Choose a blueprint first');return;}targets=shapePoints(selected,active);for(let i=0;i<active;i++){particles[i].from=particles[i].p.slice();particles[i].to=targets[i];}progress=0;assembled=true;paused=false;$('pause').textContent='Ⅱ PAUSE';$('stateStat').textContent='Assembling';$('modeChip').textContent='ASSEMBLY IN PROGRESS';toast('Assembly sequence started');}
-function disperse(){if(!active){toast('No active nanobots');return;}for(const p of particles){p.from=p.p.slice();p.to=randSphere();}progress=0;assembled=false;$('stateStat').textContent='Dispersing';$('modeChip').textContent='SWARM DISPERSING';}
-function setStats(){$('activeStat').innerHTML=active.toLocaleString('en-IN')+' <span>/ 5,000</span>';$('topReadout').innerHTML='PARTICLES: '+active.toLocaleString('en-IN')+'<br>FIELD: '+(active?'ACTIVE':'STANDBY');}
-function withdraw(){const amount=Math.max(100,Math.min(MAX,Math.round(Number($('amountNumber').value)||100)));if(active+amount>MAX){toast('Active particle limit is 5,000');return;}if(inventory<amount){toast('Not enough units in virtual vault');return;}inventory-=amount;localStorage.setItem(STORE,String(inventory));makeParticles(active+amount);$('modeChip').textContent='VAULT OPEN · SWARM ACTIVE';$('stateStat').textContent='Standby';toast(amount.toLocaleString('en-IN')+' nanobots withdrawn');}
-function returnAll(){if(!active){toast('No active nanobots to return');return;}inventory=Math.min(VAULT,inventory+active);localStorage.setItem(STORE,String(inventory));makeParticles(0);targets=[];$('stateStat').textContent='Standby';$('modeChip').textContent='IDLE · VAULT SEALED';toast('Nanobots returned to vault');}
-function rotate(p){const a=rotation,c=Math.cos(a),s=Math.sin(a),x=p[0]*c-p[2]*s,z=p[0]*s+p[2]*c;const b=tilt,cb=Math.cos(b),sb=Math.sin(b);return [x,p[1]*cb-z*sb,p[1]*sb+z*cb];}
-function draw(now){raf=requestAnimationFrame(draw);if(!canvas.width)return;const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);const cx=w/2,cy=h/2; // subtle chamber rings
-ctx.save();ctx.translate(cx,cy);ctx.strokeStyle='#58dff51c';ctx.lineWidth=1;for(let r=75;r<250;r+=42){ctx.beginPath();ctx.ellipse(0,55,r,r*.28,0,0,Math.PI*2);ctx.stroke();}ctx.restore();
-if(!paused&&active){const dt=Math.min(40,now-last||16);if(progress<1){progress=Math.min(1,progress+dt/1900);const e=progress*progress*(3-2*progress);for(const p of particles){if(p.to){p.p[0]=p.from[0]+(p.to[0]-p.from[0])*e;p.p[1]=p.from[1]+(p.to[1]-p.from[1])*e;p.p[2]=p.from[2]+(p.to[2]-p.from[2])*e;}}if(progress===1){$('stateStat').textContent=assembled?'Assembled':'Dispersed';$('modeChip').textContent=assembled?'ASSEMBLY COMPLETE':'SWARM DISPERSED';}}else if(!assembled){for(const p of particles){p.p[0]+=(Math.random()-.5)*.22;p.p[1]+=(Math.random()-.5)*.22;p.p[2]+=(Math.random()-.5)*.22;}}else{rotation+=.0007*dt;}}
-last=now;const palette=colors[color];let drawList=[];for(const p of particles){const q=rotate(p.p),depth=500/(500+q[2]);drawList.push({x:cx+q[0]*depth*zoom,y:cy+q[1]*depth*zoom,z:q[2],s:depth});}drawList.sort((a,b)=>a.z-b.z);for(const p of drawList){const r=particleSize*p.s;ctx.globalAlpha=Math.max(.35,Math.min(1,.65+p.s*.3));ctx.fillStyle=palette[p.z>20?0:p.z< -20?2:1];ctx.shadowColor=palette[1];ctx.shadowBlur=active>3000?5:9;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();}ctx.shadowBlur=0;ctx.globalAlpha=1;}
-function pointerDown(e){drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);}function pointerMove(e){if(!drag)return;rotation+=(e.clientX-drag.x)*.008;tilt=Math.max(-1.1,Math.min(1.1,tilt+(e.clientY-drag.y)*.005));drag={x:e.clientX,y:e.clientY};}function pointerUp(){drag=null;}canvas.addEventListener('pointerdown',pointerDown);canvas.addEventListener('pointermove',pointerMove);canvas.addEventListener('pointerup',pointerUp);canvas.addEventListener('pointercancel',pointerUp);canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.55,Math.min(1.8,zoom-e.deltaY*.001));},{passive:false});
-$('amount').oninput=e=>{$('amountNumber').value=e.target.value;$('amountLabel').textContent=Number(e.target.value).toLocaleString('en-IN');};$('amountNumber').oninput=e=>{let n=Math.max(100,Math.min(5000,Number(e.target.value)||100));$('amount').value=n;$('amountLabel').textContent=n.toLocaleString('en-IN');};document.querySelectorAll('[data-amount]').forEach(b=>b.onclick=()=>{$('amount').value=b.dataset.amount;$('amountNumber').value=b.dataset.amount;$('amountLabel').textContent=Number(b.dataset.amount).toLocaleString('en-IN');});$('withdraw').onclick=withdraw;$('return').onclick=returnAll;$('assemble').onclick=assemble;$('disperse').onclick=disperse;$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'▶ RESUME':'Ⅱ PAUSE';$('stateStat').textContent=paused?'Paused':(assembled?'Assembled':'Standby');};$('reset').onclick=()=>{if(active){makeParticles(active);$('stateStat').textContent='Standby';$('modeChip').textContent='FIELD RESET';toast('Field reset');}};$('particleSize').oninput=e=>{particleSize=Number(e.target.value);$('sizeLabel').textContent=particleSize.toFixed(1)+' px';};$('color').onchange=e=>color=e.target.value;$('search').oninput=renderCatalog;$('category').onchange=renderCatalog;
-selected=catalogue.find(x=>x.name==='Futuristic Sports Car')||catalogue[0];$('blueprintStat').textContent=selected.name;renderCatalog();setStats();$('amountLabel').textContent='2,000';requestAnimationFrame(draw);
-})();
-</script></body></html>
+</style>
+</head>
+<body>
+<div id="app">
+<aside>
+<h1>NANOFORGE</h1>
+<div class="sub">AUTONOMOUS MATTER SYSTEM · GEN 07</div>
+
+<div class="stat">
+<small>VIRTUAL VAULT INVENTORY</small>
+<strong id="inventory">10,000,000</strong>
+</div>
+<div class="stat">
+<small>ACTIVE NANOBOTS</small>
+<strong id="active">0</strong>
+</div>
+<div class="stat">
+<small>BLUEPRINT DATABASE</small>
+<strong>1,500</strong>
+</div>
+
+<h3>01 / WITHDRAW UNITS</h3>
+<label>Number of nanobots (maximum 5,000)</label>
+<input id="amount" type="number" min="100" max="5000" step="100" value="2000">
+<input id="amountSlider" type="range" min="100" max="5000" step="100" value="2000">
+<div style="display:flex;gap:6px">
+<button onclick="quick(500)">500</button>
+<button onclick="quick(1000)">1K</button>
+<button onclick="quick(2500)">2.5K</button>
+<button onclick="quick(5000)">5K</button>
+</div>
+<button class="primary" onclick="withdraw()">WITHDRAW NANOBOTS</button>
+
+<h3>02 / BLUEPRINT DATABASE</h3>
+<input id="search" placeholder="Search 1,500 blueprints..." oninput="renderCatalog()">
+<select id="category" onchange="renderCatalog()">
+<option value="All">All categories</option>
+<option>Vehicles</option><option>Space</option><option>Nature</option>
+<option>Animals</option><option>Architecture</option><option>Technology</option>
+<option>Fantasy</option><option>Objects</option><option>Abstract</option>
+</select>
+<div id="count"></div>
+<div id="catalogue"></div>
+
+<h3>03 / ASSEMBLY CONTROL</h3>
+<button class="primary" onclick="assemble()">ASSEMBLE SELECTED OBJECT</button>
+<button onclick="disperse()">DISPERSE NANOBOTS</button>
+<button onclick="pauseSwarm()" id="pauseButton">PAUSE SWARM</button>
+<button onclick="returnAll()">RETURN ALL TO VAULT</button>
+
+<h3>04 / VISUAL SETTINGS</h3>
+<label>Particle size</label>
+<input type="range" id="particleSize" min="1" max="8" value="3">
+<label>Nanobot colour</label>
+<input type="color" id="particleColor" value="#48eaff">
+<label>Background brightness</label>
+<input type="range" id="brightness" min="1" max="10" value="5">
+
+<p style="font-size:10px;color:#577d8b;line-height:1.6">
+10 million virtual units are stored locally. Only withdrawn nanobots are rendered. Actual performance depends on your device and browser.
+</p>
+</aside>
+
+<main id="stage">
+<canvas id="scene"></canvas>
+<div id="top">
+<span>● SYSTEM ONLINE</span>
+<span>VAULT // 10M UNITS</span>
+</div>
+<div id="message">NANOFORGE READY // AWAITING COMMAND</div>
+</main>
+</div>
+
+<script>
+"use strict";
+
+/* ---------- STORAGE ---------- */
+const STORAGE_KEY = "nanoforge_gen07_inventory";
+const STARTING_INVENTORY = 10000000;
+const MAX_ACTIVE = 5000;
+
+function loadInventory(){
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if(saved === null){
+    localStorage.setItem(STORAGE_KEY,String(STARTING_INVENTORY));
+    return STARTING_INVENTORY;
+  }
+  const n = Number(saved);
+  return Number.isSafeInteger(n) && n >= 0 ? n : STARTING_INVENTORY;
+}
+
+let inventory = loadInventory();
+let activeCount = 0;
+let selected = "Futuristic Sports Car";
+let paused = false;
+let assembled = false;
+let particles = [];
+let shapeTargets = [];
+let rotation = 0;
+let zoom = 1;
+let dragging = false;
+let lastX = 0;
+let lastY = 0;
+let rotX = 0;
+let rotY = 0;
+
+/* ---------- BLUEPRINT DATABASE ---------- */
+const categories = {
+  Vehicles:["Sports Car","Truck","Bus","Train","Motorcycle","Racing Car","Hover Car","Submarine","Helicopter","Spacecraft"],
+  Space:["Planet","Moon","Saturn","Galaxy","Asteroid","Rocket","Space Station","Comet","Nebula","Satellite"],
+  Nature:["Rose","Sunflower","Tree","Pine Tree","Leaf","Mountain","Volcano","Waterfall","Flower","Crystal"],
+  Animals:["Butterfly","Eagle","Bird","Fish","Shark","Whale","Dolphin","Wolf","Dragonfly","Turtle"],
+  Architecture:["House","Castle","Skyscraper","Bridge","Tower","Temple","Stadium","Pyramid","Lighthouse","Palace"],
+  Technology:["Robot","Android","Laptop","Computer","Smartphone","Circuit Board","Drone","Satellite Dish","Engine","Microchip"],
+  Fantasy:["Dragon","Phoenix","Magic Staff","Crown","Sword","Shield","Unicorn","Wizard Tower","Crystal Orb","Fairy"],
+  Objects:["Chair","Table","Clock","Bottle","Vase","Book","Camera","Globe","Key","Lamp"],
+  Abstract:["Torus","Cube","Sphere","Helix","Geometric Heart","DNA Spiral","Tesseract","Star","Wave","Fractal"]
+};
+const modifiers = [
+"Futuristic","Ancient","Cybernetic","Golden","Crystal","Neon",
+"Steampunk","Quantum","Miniature","Giant","Armoured","Transparent",
+"Royal","Alien","Mechanical","Holographic","Lunar"
+];
+let catalogue = [];
+for(const [category,names] of Object.entries(categories)){
+  for(const name of names){
+    for(const mod of modifiers){
+      catalogue.push({name:mod+" "+name,category,base:name});
+    }
+  }
+}
+catalogue = catalogue.slice(0,1500);
+
+function renderCatalog(){
+  const query=document.getElementById("search").value.toLowerCase();
+  const category=document.getElementById("category").value;
+  const filtered=catalogue.filter(x=>
+    (category==="All"||x.category===category) &&
+    x.name.toLowerCase().includes(query)
+  );
+  document.getElementById("count").textContent=
+    filtered.length+" matching blueprints";
+  const box=document.getElementById("catalogue");
+  box.innerHTML="";
+  filtered.slice(0,100).forEach(item=>{
+    const div=document.createElement("div");
+    div.className="item"+(selected===item.name?" selected":"");
+    div.textContent=item.name;
+    div.onclick=()=>{
+      selected=item.name;
+      renderCatalog();
+      message("BLUEPRINT SELECTED // "+selected);
+    };
+    box.appendChild(div);
+  });
+}
+
+/* ---------- UI ---------- */
+function format(n){return n.toLocaleString("en-US")}
+function updateUI(){
+  document.getElementById("inventory").textContent=format(inventory);
+  document.getElementById("active").textContent=format(activeCount);
+  localStorage.setItem(STORAGE_KEY,String(inventory));
+}
+function message(s){document.getElementById("message").textContent=s}
+function quick(n){
+  document.getElementById("amount").value=n;
+  document.getElementById("amountSlider").value=n;
+}
+document.getElementById("amount").addEventListener("input",e=>{
+  document.getElementById("amountSlider").value=e.target.value;
+});
+document.getElementById("amountSlider").addEventListener("input",e=>{
+  document.getElementById("amount").value=e.target.value;
+});
+
+function withdraw(){
+  const amount=Math.floor(Number(document.getElementById("amount").value));
+  if(!Number.isFinite(amount)||amount<100||amount>MAX_ACTIVE){
+    message("ERROR // WITHDRAWAL MUST BE BETWEEN 100 AND 5,000");
+    return;
+  }
+  if(amount>inventory){
+    message("INSUFFICIENT UNITS IN VIRTUAL VAULT");
+    return;
+  }
+  inventory-=amount;
+  activeCount+=amount;
+  createParticles();
+  updateUI();
+  message(format(amount)+" NANOBOTS WITHDRAWN");
+}
+function returnAll(){
+  if(activeCount===0){message("NO ACTIVE NANOBOTS TO RETURN");return}
+  inventory+=activeCount;
+  activeCount=0;
+  particles=[];
+  shapeTargets=[];
+  assembled=false;
+  updateUI();
+  message("ALL NANOBOTS RETURNED TO VAULT");
+}
+function pauseSwarm(){
+  paused=!paused;
+  document.getElementById("pauseButton").textContent=paused?"RESUME SWARM":"PAUSE SWARM";
+  message(paused?"SWARM PAUSED":"SWARM RESUMED");
+}
+
+/* ---------- CANVAS ENGINE ---------- */
+const canvas=document.getElementById("scene");
+const ctx=canvas.getContext("2d");
+let width=0,height=0;
+function resize(){
+  const rect=canvas.getBoundingClientRect();
+  const dpr=Math.min(window.devicePixelRatio||1,1.5);
+  width=rect.width;height=rect.height;
+  canvas.width=Math.floor(width*dpr);
+  canvas.height=Math.floor(height*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener("resize",resize);
+resize();
+
+function randomSphere(){
+  const a=Math.random()*Math.PI*2;
+  const z=Math.random()*2-1;
+  const r=Math.sqrt(1-z*z);
+  return {x:r*Math.cos(a),y:z,z:r*Math.sin(a)};
+}
+function createParticles(){
+  particles=[];
+  for(let i=0;i<activeCount;i++){
+    const p=randomSphere();
+    particles.push({
+      x:p.x*2.5,y:p.y*2.5,z:p.z*2.5,
+      tx:p.x*2.5,ty:p.y*2.5,tz:p.z*2.5,
+      phase:Math.random()*6.28
+    });
+  }
+  assembled=false;
+}
+
+/* ---------- PROCEDURAL SHAPES ---------- */
+function shapePoint(index,total,base){
+  const t=index/Math.max(1,total);
+  let x=0,y=0,z=0;
+  const angle=t*Math.PI*2;
+  switch(base){
+    case "Sports Car":case "Racing Car":case "Hover Car":
+      x=(t-.5)*4;
+      y=Math.sin(t*70)*.13;
+      z=(Math.floor(index%4)-1.5)*.48;
+      if(index%8<4)y-=.35;
+      break;
+    case "Planet":case "Moon":case "Saturn":case "Asteroid":
+      {const p=randomSphere();x=p.x*1.6;y=p.y*1.6;z=p.z*1.6;
+       if(base==="Saturn"&&Math.random()<.55){x*=1.8;z*=1.8;y*=.2}}
+      break;
+    case "Rose":case "Sunflower":case "Flower":
+      {const a=t*Math.PI*20,r=.15+t*1.5;
+       x=Math.cos(a)*r;y=Math.sin(a)*r;z=Math.sin(t*40)*.2}
+      break;
+    case "Tree":case "Pine Tree":
+      {const h=t*3-1.5,r=(1-t)*1.1;
+       x=Math.cos(angle*30)*r;y=h;z=Math.sin(angle*30)*r}
+      break;
+    case "Butterfly":
+      {const a=t*Math.PI*2,r=Math.abs(Math.sin(a))*1.8;
+       x=Math.cos(a)*.2;y=Math.sin(a)*r;z=(Math.random()-.5)*.2}
+      break;
+    case "Fish":case "Shark":case "Whale":case "Dolphin":
+      x=(t-.5)*3;y=Math.sin(t*20)*.45;z=(Math.random()-.5)*.6;
+      break;
+    case "Bird":case "Eagle":
+      x=(t-.5)*3;y=Math.sin(t*6.28)*.8;z=(Math.random()-.5)*.3;
+      break;
+    case "Rocket":case "Spacecraft":case "Helicopter":
+      x=Math.cos(angle)*(.4+Math.sin(t*15)*.1);
+      y=(t-.5)*3;z=Math.sin(angle)*(.4+Math.sin(t*15)*.1);
+      break;
+    case "House":case "Castle":case "Skyscraper":case "Tower":
+    case "Temple":case "Palace":
+      x=(Math.random()-.5)*2.5;y=(Math.random()-.5)*2.5;
+      z=(Math.random()-.5)*2.5;
+      if(Math.random()<.25)y=Math.abs(y)+.5;
+      break;
+    case "Dragon":
+      x=Math.sin(t*18)*1.5;y=(t-.5)*3;z=Math.cos(t*18)*.6;
+      break;
+    case "Robot":case "Android":
+      {const section=Math.floor(t*5);
+       x=(Math.random()-.5)*(section===2?1.4:.8);
+       y=1.5-section*.65+(Math.random()-.5)*.4;
+       z=(Math.random()-.5)*.5}
+      break;
+    default:
+      {const p=randomSphere();x=p.x*1.5;y=p.y*1.5;z=p.z*1.5}
+  }
+  return {x,y,z};
+}
+function assemble(){
+  if(activeCount===0){
+    message("WITHDRAW NANOBOTS BEFORE ASSEMBLY");
+    return;
+  }
+  const item=catalogue.find(x=>x.name===selected);
+  const base=item?item.base:"Sports Car";
+  for(let i=0;i<particles.length;i++){
+    const p=shapePoint(i,particles.length,base);
+    particles[i].tx=p.x;
+    particles[i].ty=p.y;
+    particles[i].tz=p.z;
+  }
+  assembled=true;
+  message("ASSEMBLING // "+selected.toUpperCase());
+}
+function disperse(){
+  if(activeCount===0){message("NO ACTIVE NANOBOTS");return}
+  for(const p of particles){
+    const q=randomSphere();
+    p.tx=q.x*(2+Math.random()*1.5);
+    p.ty=q.y*(2+Math.random()*1.5);
+    p.tz=q.z*(2+Math.random()*1.5);
+  }
+  assembled=false;
+  message("NANOBOTS DISPERSED");
+}
+
+/* ---------- CAMERA / MOUSE ---------- */
+canvas.addEventListener("pointerdown",e=>{
+  dragging=true;lastX=e.clientX;lastY=e.clientY;
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener("pointermove",e=>{
+  if(!dragging)return;
+  rotY+=(e.clientX-lastX)*.008;
+  rotX+=(e.clientY-lastY)*.008;
+  lastX=e.clientX;lastY=e.clientY;
+});
+canvas.addEventListener("pointerup",()=>dragging=false);
+canvas.addEventListener("wheel",e=>{
+  zoom=Math.max(.45,Math.min(2.5,zoom-e.deltaY*.001));
+},{passive:true});
+
+/* ---------- RENDER ---------- */
+const stars=Array.from({length:120},()=>({
+  x:Math.random(),y:Math.random(),r:Math.random()*1.5
+}));
+function render(){
+  requestAnimationFrame(render);
+  const bright=Number(document.getElementById("brightness").value)/5;
+  ctx.clearRect(0,0,width,height);
+  ctx.fillStyle=`rgba(2,8,16,${Math.max(.15,.55/bright)})`;
+  ctx.fillRect(0,0,width,height);
+
+  for(const s of stars){
+    ctx.fillStyle="rgba(110,220,255,.5)";
+    ctx.fillRect(s.x*width,s.y*height,s.r,s.r);
+  }
+  const cx=width/2,cy=height/2;
+  const color=document.getElementById("particleColor").value;
+  const size=Number(document.getElementById("particleSize").value);
+  const sorted=particles.slice().sort((a,b)=>a.z-b.z);
+
+  for(const p of sorted){
+    if(!paused){
+      p.x+=(p.tx-p.x)*.045;
+      p.y+=(p.ty-p.y)*.045;
+      p.z+=(p.tz-p.z)*.045;
+      if(!assembled){
+        p.phase+=.008;
+        p.x+=Math.sin(p.phase)*.0015;
+        p.y+=Math.cos(p.phase)*.0015;
+      }
+    }
+    let x=p.x,y=p.y,z=p.z;
+    let yy=y*Math.cos(rotX)-z*Math.sin(rotX);
+    let zz=y*Math.sin(rotX)+z*Math.cos(rotX);
+    let xx=x*Math.cos(rotY)-zz*Math.sin(rotY);
+    zz=x*Math.sin(rotY)+zz*Math.cos(rotY);
+    const perspective=5/(5+zz);
+    const px=cx+xx*75*zoom*perspective;
+    const py=cy+yy*75*zoom*perspective;
+    const radius=Math.max(.5,size*perspective*(.65+Math.random()*.05));
+    ctx.globalAlpha=Math.max(.25,Math.min(1,perspective));
+    ctx.shadowBlur=8;
+    ctx.shadowColor=color;
+    ctx.fillStyle=color;
+    ctx.beginPath();
+    ctx.arc(px,py,radius,0,Math.PI*2);
+    ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  ctx.shadowBlur=0;
+
+  // Vault outline
+  ctx.strokeStyle="rgba(53,193,226,.18)";
+  ctx.lineWidth=1;
+  const r=145*zoom;
+  ctx.strokeRect(cx-r,cy-r,r*2,r*2);
+}
+render();
+
+/* ---------- STARTUP ---------- */
+renderCatalog();
+updateUI();
+message("VAULT ONLINE // 10,000,000 NANOBOTS AVAILABLE");
+</script>
+</body>
+</html>
