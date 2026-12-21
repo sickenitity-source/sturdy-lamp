@@ -3,37 +3,41 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NANOFORGE | Nanobot Assembly System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NANOFORGE | Gen 08</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#050a12;color:#d9faff;font-family:Arial,sans-serif;overflow:hidden}
-#app{display:grid;grid-template-columns:310px 1fr;height:100vh}
-aside{background:#081522;border-right:1px solid #123b50;padding:20px;overflow-y:auto}
-h1{font-size:25px;letter-spacing:4px;color:#5deaff;margin:0 0 5px}
-.sub{font-size:10px;color:#6b9dad;letter-spacing:3px;margin-bottom:25px}
-h3{font-size:12px;color:#65dfff;letter-spacing:2px;margin:22px 0 10px}
-.stat{background:#0c2030;border:1px solid #17455c;padding:13px;border-radius:8px;margin-bottom:10px}
+#app{display:grid;grid-template-columns:320px 1fr;height:100vh}
+aside{background:#081522;border-right:1px solid #17445a;padding:18px;overflow-y:auto}
+h1{font-size:25px;letter-spacing:4px;color:#5deaff;margin:0}
+.sub{font-size:10px;color:#6b9dad;letter-spacing:3px;margin:6px 0 22px}
+h3{font-size:12px;color:#65dfff;letter-spacing:2px;margin:20px 0 9px}
+.stat{background:#0c2030;border:1px solid #17455c;padding:12px;border-radius:8px;margin-bottom:9px}
 .stat small{display:block;color:#7ca9b9;font-size:10px;letter-spacing:1px}
-.stat strong{display:block;font-size:22px;margin-top:6px;color:#7df4ff}
-input,select,button{width:100%;padding:11px;margin:5px 0;background:#0b1c2a;color:#d9faff;border:1px solid #20536b;border-radius:6px}
+.stat strong{display:block;font-size:21px;margin-top:6px;color:#7df4ff;overflow-wrap:anywhere}
+input,select,button{width:100%;padding:10px;margin:5px 0;background:#0b1c2a;color:#d9faff;border:1px solid #20536b;border-radius:6px}
 button{cursor:pointer;font-weight:bold;letter-spacing:1px}
 button:hover{background:#123b50;border-color:#5deaff}
 .primary{background:#07546b;border-color:#21cbea}
 .danger{border-color:#87434d;color:#ff9eaa}
-label{font-size:11px;color:#8bb6c4;display:block;margin-top:10px}
-#stage{position:relative;min-width:0;background:radial-gradient(ellipse at 50% 45%,#102c3b 0%,#07121e 45%,#03070d 100%)}
-canvas{display:block;width:100%;height:100%}
+label{font-size:11px;color:#8bb6c4;display:block;margin-top:9px}
+#stage{position:relative;min-width:0;background:radial-gradient(ellipse at 50% 45%,#102c3b,#07121e 50%,#03070d)}
+canvas{width:100%;height:100%;display:block}
 #top{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;pointer-events:none;font-size:11px;letter-spacing:2px;color:#6deaff}
-#message{position:absolute;bottom:20px;left:20px;background:#071722dd;border:1px solid #20536b;padding:12px 16px;border-radius:7px;color:#8deeff;font-size:12px}
+#message{position:absolute;bottom:20px;left:20px;right:20px;max-width:650px;background:#071722dd;border:1px solid #20536b;padding:12px 16px;border-radius:7px;color:#8deeff;font-size:12px}
 #catalogue{max-height:170px;overflow:auto;border:1px solid #173e52;border-radius:6px}
 .item{padding:9px;font-size:12px;border-bottom:1px solid #163244;cursor:pointer}
 .item:hover,.item.selected{background:#12435a;color:#fff}
 #count{font-size:11px;color:#83aebb;margin:8px 0}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.quick button{padding:9px 2px;font-size:10px}
+.note{font-size:10px;color:#668b99;line-height:1.5}
 @media(max-width:750px){
-#app{grid-template-columns:1fr;grid-template-rows:46vh 54vh}
-aside{grid-row:2;padding:12px}
-#stage{grid-row:1}
+ body{overflow:auto}
+ #app{grid-template-columns:1fr;grid-template-rows:43vh auto;height:auto;min-height:100vh}
+ #stage{grid-row:1;min-height:43vh}
+ aside{grid-row:2;overflow:visible}
 }
 </style>
 </head>
@@ -41,7 +45,7 @@ aside{grid-row:2;padding:12px}
 <div id="app">
 <aside>
 <h1>NANOFORGE</h1>
-<div class="sub">AUTONOMOUS MATTER SYSTEM · GEN 07</div>
+<div class="sub">AUTONOMOUS MATTER SYSTEM · GEN 08</div>
 
 <div class="stat">
 <small>VIRTUAL VAULT INVENTORY</small>
@@ -52,38 +56,43 @@ aside{grid-row:2;padding:12px}
 <strong id="active">0</strong>
 </div>
 <div class="stat">
+<small>VISIBLE NANOBOTS</small>
+<strong id="visible">0</strong>
+</div>
+<div class="stat">
 <small>BLUEPRINT DATABASE</small>
 <strong>1,500</strong>
 </div>
 
-<h3>01 / WITHDRAW UNITS</h3>
-<label>Number of nanobots (maximum 5,000)</label>
-<input id="amount" type="number" min="100" max="5000" step="100" value="2000">
-<input id="amountSlider" type="range" min="100" max="5000" step="100" value="2000">
-<div style="display:flex;gap:6px">
-<button onclick="quick(500)">500</button>
+<h3>01 / VAULT WITHDRAWAL</h3>
+<label>Withdrawal amount</label>
+<input id="amount" type="number" min="1" max="10000000" step="1" value="2000">
+<input id="amountSlider" type="range" min="1" max="10000000" step="1" value="2000">
+<div class="quick">
 <button onclick="quick(1000)">1K</button>
-<button onclick="quick(2500)">2.5K</button>
-<button onclick="quick(5000)">5K</button>
+<button onclick="quick(10000)">10K</button>
+<button onclick="quick(100000)">100K</button>
+<button onclick="quick(1000000)">1M</button>
 </div>
-<button class="primary" onclick="withdraw()">WITHDRAW NANOBOTS</button>
+<button class="primary" onclick="withdraw()">WITHDRAW UNITS</button>
+<button onclick="withdrawMax()">WITHDRAW ALL AVAILABLE</button>
+<button class="danger" onclick="returnAll()">RETURN ALL TO VAULT</button>
 
 <h3>02 / BLUEPRINT DATABASE</h3>
-<input id="search" placeholder="Search 1,500 blueprints..." oninput="renderCatalog()">
+<input id="search" placeholder="Search blueprints..." oninput="renderCatalog()">
 <select id="category" onchange="renderCatalog()">
 <option value="All">All categories</option>
 <option>Vehicles</option><option>Space</option><option>Nature</option>
 <option>Animals</option><option>Architecture</option><option>Technology</option>
 <option>Fantasy</option><option>Objects</option><option>Abstract</option>
 </select>
-<div id="count"></div>
+<div id="count">1,500 blueprints</div>
 <div id="catalogue"></div>
 
 <h3>03 / ASSEMBLY CONTROL</h3>
 <button class="primary" onclick="assemble()">ASSEMBLE SELECTED OBJECT</button>
 <button onclick="disperse()">DISPERSE NANOBOTS</button>
 <button onclick="pauseSwarm()" id="pauseButton">PAUSE SWARM</button>
-<button onclick="returnAll()">RETURN ALL TO VAULT</button>
 
 <h3>04 / VISUAL SETTINGS</h3>
 <label>Particle size</label>
@@ -93,8 +102,8 @@ aside{grid-row:2;padding:12px}
 <label>Background brightness</label>
 <input type="range" id="brightness" min="1" max="10" value="5">
 
-<p style="font-size:10px;color:#577d8b;line-height:1.6">
-10 million virtual units are stored locally. Only withdrawn nanobots are rendered. Actual performance depends on your device and browser.
+<p class="note">
+Virtual inventory can contain 10 million units. The visual engine renders a maximum of 5,000 particles to help protect system performance.
 </p>
 </aside>
 
@@ -104,44 +113,94 @@ aside{grid-row:2;padding:12px}
 <span>● SYSTEM ONLINE</span>
 <span>VAULT // 10M UNITS</span>
 </div>
-<div id="message">NANOFORGE READY // AWAITING COMMAND</div>
+<div id="message">NANOFORGE READY // VAULT ONLINE</div>
 </main>
 </div>
 
 <script>
 "use strict";
 
-/* ---------- STORAGE ---------- */
-const STORAGE_KEY = "nanoforge_gen07_inventory";
+/* ===== VAULT ===== */
 const STARTING_INVENTORY = 10000000;
-const MAX_ACTIVE = 5000;
+const VISUAL_LIMIT = 5000;
+const STORAGE_KEY = "nanoforge_gen08_vault";
 
-function loadInventory(){
-  const saved = localStorage.getItem(STORAGE_KEY);
-  if(saved === null){
-    localStorage.setItem(STORAGE_KEY,String(STARTING_INVENTORY));
-    return STARTING_INVENTORY;
-  }
-  const n = Number(saved);
-  return Number.isSafeInteger(n) && n >= 0 ? n : STARTING_INVENTORY;
-}
-
-let inventory = loadInventory();
+let inventory = STARTING_INVENTORY;
 let activeCount = 0;
+let particles = [];
 let selected = "Futuristic Sports Car";
 let paused = false;
 let assembled = false;
-let particles = [];
-let shapeTargets = [];
-let rotation = 0;
 let zoom = 1;
+let rotX = 0;
+let rotY = 0;
 let dragging = false;
 let lastX = 0;
 let lastY = 0;
-let rotX = 0;
-let rotY = 0;
 
-/* ---------- BLUEPRINT DATABASE ---------- */
+function format(n){
+  return Math.floor(n).toLocaleString("en-US");
+}
+function message(s){
+  document.getElementById("message").textContent = s;
+}
+function updateUI(){
+  document.getElementById("inventory").textContent = format(inventory);
+  document.getElementById("active").textContent = format(activeCount);
+  document.getElementById("visible").textContent = format(particles.length);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    inventory,activeCount
+  }));
+}
+function quick(n){
+  document.getElementById("amount").value = n;
+  document.getElementById("amountSlider").value = n;
+}
+function withdraw(){
+  const amount = Math.floor(Number(document.getElementById("amount").value));
+  if(!Number.isSafeInteger(amount) || amount < 1){
+    message("ENTER A VALID WITHDRAWAL AMOUNT");
+    return;
+  }
+  if(amount > inventory){
+    message("INSUFFICIENT VAULT UNITS");
+    return;
+  }
+  inventory -= amount;
+  activeCount += amount;
+  createParticles();
+  updateUI();
+  message(format(amount)+" UNITS WITHDRAWN // SYSTEM READY");
+}
+function withdrawMax(){
+  if(inventory <= 0){
+    message("VAULT EMPTY");
+    return;
+  }
+  document.getElementById("amount").value = inventory;
+  withdraw();
+}
+function returnAll(){
+  if(activeCount <= 0){
+    message("NO ACTIVE UNITS TO RETURN");
+    return;
+  }
+  inventory += activeCount;
+  activeCount = 0;
+  particles = [];
+  assembled = false;
+  updateUI();
+  message("ALL NANOBOTS RETURNED TO VAULT");
+}
+document.getElementById("amount").addEventListener("input",e=>{
+  const n = Math.max(1,Math.min(STARTING_INVENTORY,Number(e.target.value)||1));
+  document.getElementById("amountSlider").value = n;
+});
+document.getElementById("amountSlider").addEventListener("input",e=>{
+  document.getElementById("amount").value = e.target.value;
+});
+
+/* ===== BLUEPRINTS: EXACTLY 1,500 ===== */
 const categories = {
   Vehicles:["Sports Car","Truck","Bus","Train","Motorcycle","Racing Car","Hover Car","Submarine","Helicopter","Spacecraft"],
   Space:["Planet","Moon","Saturn","Galaxy","Asteroid","Rocket","Space Station","Comet","Nebula","Satellite"],
@@ -153,33 +212,42 @@ const categories = {
   Objects:["Chair","Table","Clock","Bottle","Vase","Book","Camera","Globe","Key","Lamp"],
   Abstract:["Torus","Cube","Sphere","Helix","Geometric Heart","DNA Spiral","Tesseract","Star","Wave","Fractal"]
 };
-const modifiers = [
+const modifiers=[
 "Futuristic","Ancient","Cybernetic","Golden","Crystal","Neon",
 "Steampunk","Quantum","Miniature","Giant","Armoured","Transparent",
-"Royal","Alien","Mechanical","Holographic","Lunar"
+"Royal","Alien","Mechanical","Holographic"
 ];
-let catalogue = [];
+const catalogue=[];
 for(const [category,names] of Object.entries(categories)){
-  for(const name of names){
+  for(const base of names){
     for(const mod of modifiers){
-      catalogue.push({name:mod+" "+name,category,base:name});
+      catalogue.push({name:mod+" "+base,category,base});
     }
   }
 }
-catalogue = catalogue.slice(0,1500);
+// 1,440 combinations, plus 60 additional distinct numbered variants.
+for(let i=0;i<60;i++){
+  const category=Object.keys(categories)[i%9];
+  const names=categories[category];
+  const base=names[Math.floor(i/9)%names.length];
+  catalogue.push({
+    name:"Experimental "+(i+1)+" "+base,
+    category,base
+  });
+}
 
 function renderCatalog(){
   const query=document.getElementById("search").value.toLowerCase();
-  const category=document.getElementById("category").value;
+  const cat=document.getElementById("category").value;
   const filtered=catalogue.filter(x=>
-    (category==="All"||x.category===category) &&
+    (cat==="All"||x.category===cat)&&
     x.name.toLowerCase().includes(query)
   );
   document.getElementById("count").textContent=
     filtered.length+" matching blueprints";
   const box=document.getElementById("catalogue");
   box.innerHTML="";
-  filtered.slice(0,100).forEach(item=>{
+  filtered.slice(0,150).forEach(item=>{
     const div=document.createElement("div");
     div.className="item"+(selected===item.name?" selected":"");
     div.textContent=item.name;
@@ -192,65 +260,16 @@ function renderCatalog(){
   });
 }
 
-/* ---------- UI ---------- */
-function format(n){return n.toLocaleString("en-US")}
-function updateUI(){
-  document.getElementById("inventory").textContent=format(inventory);
-  document.getElementById("active").textContent=format(activeCount);
-  localStorage.setItem(STORAGE_KEY,String(inventory));
-}
-function message(s){document.getElementById("message").textContent=s}
-function quick(n){
-  document.getElementById("amount").value=n;
-  document.getElementById("amountSlider").value=n;
-}
-document.getElementById("amount").addEventListener("input",e=>{
-  document.getElementById("amountSlider").value=e.target.value;
-});
-document.getElementById("amountSlider").addEventListener("input",e=>{
-  document.getElementById("amount").value=e.target.value;
-});
-
-function withdraw(){
-  const amount=Math.floor(Number(document.getElementById("amount").value));
-  if(!Number.isFinite(amount)||amount<100||amount>MAX_ACTIVE){
-    message("ERROR // WITHDRAWAL MUST BE BETWEEN 100 AND 5,000");
-    return;
-  }
-  if(amount>inventory){
-    message("INSUFFICIENT UNITS IN VIRTUAL VAULT");
-    return;
-  }
-  inventory-=amount;
-  activeCount+=amount;
-  createParticles();
-  updateUI();
-  message(format(amount)+" NANOBOTS WITHDRAWN");
-}
-function returnAll(){
-  if(activeCount===0){message("NO ACTIVE NANOBOTS TO RETURN");return}
-  inventory+=activeCount;
-  activeCount=0;
-  particles=[];
-  shapeTargets=[];
-  assembled=false;
-  updateUI();
-  message("ALL NANOBOTS RETURNED TO VAULT");
-}
-function pauseSwarm(){
-  paused=!paused;
-  document.getElementById("pauseButton").textContent=paused?"RESUME SWARM":"PAUSE SWARM";
-  message(paused?"SWARM PAUSED":"SWARM RESUMED");
-}
-
-/* ---------- CANVAS ENGINE ---------- */
+/* ===== PARTICLE ENGINE ===== */
 const canvas=document.getElementById("scene");
 const ctx=canvas.getContext("2d");
 let width=0,height=0;
+
 function resize(){
   const rect=canvas.getBoundingClientRect();
   const dpr=Math.min(window.devicePixelRatio||1,1.5);
-  width=rect.width;height=rect.height;
+  width=rect.width;
+  height=rect.height;
   canvas.width=Math.floor(width*dpr);
   canvas.height=Math.floor(height*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -265,8 +284,9 @@ function randomSphere(){
   return {x:r*Math.cos(a),y:z,z:r*Math.sin(a)};
 }
 function createParticles(){
+  const count=Math.min(activeCount,VISUAL_LIMIT);
   particles=[];
-  for(let i=0;i<activeCount;i++){
+  for(let i=0;i<count;i++){
     const p=randomSphere();
     particles.push({
       x:p.x*2.5,y:p.y*2.5,z:p.z*2.5,
@@ -277,64 +297,86 @@ function createParticles(){
   assembled=false;
 }
 
-/* ---------- PROCEDURAL SHAPES ---------- */
+/* ===== SHAPE GENERATOR ===== */
 function shapePoint(index,total,base){
   const t=index/Math.max(1,total);
-  let x=0,y=0,z=0;
   const angle=t*Math.PI*2;
+  let x=0,y=0,z=0;
+
   switch(base){
     case "Sports Car":case "Racing Car":case "Hover Car":
       x=(t-.5)*4;
       y=Math.sin(t*70)*.13;
-      z=(Math.floor(index%4)-1.5)*.48;
+      z=(index%4-1.5)*.48;
       if(index%8<4)y-=.35;
       break;
-    case "Planet":case "Moon":case "Saturn":case "Asteroid":
-      {const p=randomSphere();x=p.x*1.6;y=p.y*1.6;z=p.z*1.6;
-       if(base==="Saturn"&&Math.random()<.55){x*=1.8;z*=1.8;y*=.2}}
+
+    case "Planet":case "Moon":case "Saturn":case "Asteroid":{
+      const p=randomSphere();
+      x=p.x*1.6;y=p.y*1.6;z=p.z*1.6;
+      if(base==="Saturn"&&Math.random()<.55){
+        x*=1.8;z*=1.8;y*=.2;
+      }
       break;
-    case "Rose":case "Sunflower":case "Flower":
-      {const a=t*Math.PI*20,r=.15+t*1.5;
-       x=Math.cos(a)*r;y=Math.sin(a)*r;z=Math.sin(t*40)*.2}
+    }
+
+    case "Rose":case "Sunflower":case "Flower":{
+      const a=t*Math.PI*20,r=.15+t*1.5;
+      x=Math.cos(a)*r;y=Math.sin(a)*r;z=Math.sin(t*40)*.2;
       break;
-    case "Tree":case "Pine Tree":
-      {const h=t*3-1.5,r=(1-t)*1.1;
-       x=Math.cos(angle*30)*r;y=h;z=Math.sin(angle*30)*r}
+    }
+
+    case "Tree":case "Pine Tree":{
+      const h=t*3-1.5,r=(1-t)*1.1;
+      x=Math.cos(angle*30)*r;y=h;z=Math.sin(angle*30)*r;
       break;
+    }
+
     case "Butterfly":
-      {const a=t*Math.PI*2,r=Math.abs(Math.sin(a))*1.8;
-       x=Math.cos(a)*.2;y=Math.sin(a)*r;z=(Math.random()-.5)*.2}
+      x=Math.cos(angle)*.2;
+      y=Math.sin(angle)*Math.abs(Math.sin(angle))*1.8;
+      z=(Math.random()-.5)*.2;
       break;
+
     case "Fish":case "Shark":case "Whale":case "Dolphin":
       x=(t-.5)*3;y=Math.sin(t*20)*.45;z=(Math.random()-.5)*.6;
       break;
+
     case "Bird":case "Eagle":
       x=(t-.5)*3;y=Math.sin(t*6.28)*.8;z=(Math.random()-.5)*.3;
       break;
+
     case "Rocket":case "Spacecraft":case "Helicopter":
-      x=Math.cos(angle)*(.4+Math.sin(t*15)*.1);
-      y=(t-.5)*3;z=Math.sin(angle)*(.4+Math.sin(t*15)*.1);
+      x=Math.cos(angle)*.4;y=(t-.5)*3;z=Math.sin(angle)*.4;
       break;
+
     case "House":case "Castle":case "Skyscraper":case "Tower":
     case "Temple":case "Palace":
-      x=(Math.random()-.5)*2.5;y=(Math.random()-.5)*2.5;
+      x=(Math.random()-.5)*2.5;
+      y=(Math.random()-.5)*2.5;
       z=(Math.random()-.5)*2.5;
-      if(Math.random()<.25)y=Math.abs(y)+.5;
       break;
+
     case "Dragon":
       x=Math.sin(t*18)*1.5;y=(t-.5)*3;z=Math.cos(t*18)*.6;
       break;
-    case "Robot":case "Android":
-      {const section=Math.floor(t*5);
-       x=(Math.random()-.5)*(section===2?1.4:.8);
-       y=1.5-section*.65+(Math.random()-.5)*.4;
-       z=(Math.random()-.5)*.5}
+
+    case "Robot":case "Android":{
+      const section=Math.floor(t*5);
+      x=(Math.random()-.5)*(section===2?1.4:.8);
+      y=1.5-section*.65+(Math.random()-.5)*.4;
+      z=(Math.random()-.5)*.5;
       break;
-    default:
-      {const p=randomSphere();x=p.x*1.5;y=p.y*1.5;z=p.z*1.5}
+    }
+
+    default:{
+      const p=randomSphere();
+      x=p.x*1.5;y=p.y*1.5;z=p.z*1.5;
+    }
   }
   return {x,y,z};
 }
+
 function assemble(){
   if(activeCount===0){
     message("WITHDRAW NANOBOTS BEFORE ASSEMBLY");
@@ -352,7 +394,10 @@ function assemble(){
   message("ASSEMBLING // "+selected.toUpperCase());
 }
 function disperse(){
-  if(activeCount===0){message("NO ACTIVE NANOBOTS");return}
+  if(activeCount===0){
+    message("NO ACTIVE NANOBOTS");
+    return;
+  }
   for(const p of particles){
     const q=randomSphere();
     p.tx=q.x*(2+Math.random()*1.5);
@@ -362,44 +407,55 @@ function disperse(){
   assembled=false;
   message("NANOBOTS DISPERSED");
 }
+function pauseSwarm(){
+  paused=!paused;
+  document.getElementById("pauseButton").textContent=
+    paused?"RESUME SWARM":"PAUSE SWARM";
+  message(paused?"SWARM PAUSED":"SWARM RESUMED");
+}
 
-/* ---------- CAMERA / MOUSE ---------- */
+/* ===== CAMERA CONTROLS ===== */
 canvas.addEventListener("pointerdown",e=>{
-  dragging=true;lastX=e.clientX;lastY=e.clientY;
+  dragging=true;
+  lastX=e.clientX;
+  lastY=e.clientY;
   canvas.setPointerCapture(e.pointerId);
 });
 canvas.addEventListener("pointermove",e=>{
   if(!dragging)return;
   rotY+=(e.clientX-lastX)*.008;
   rotX+=(e.clientY-lastY)*.008;
-  lastX=e.clientX;lastY=e.clientY;
+  lastX=e.clientX;
+  lastY=e.clientY;
 });
 canvas.addEventListener("pointerup",()=>dragging=false);
+canvas.addEventListener("pointercancel",()=>dragging=false);
 canvas.addEventListener("wheel",e=>{
   zoom=Math.max(.45,Math.min(2.5,zoom-e.deltaY*.001));
 },{passive:true});
 
-/* ---------- RENDER ---------- */
+/* ===== BACKGROUND AND RENDERING ===== */
 const stars=Array.from({length:120},()=>({
   x:Math.random(),y:Math.random(),r:Math.random()*1.5
 }));
+
 function render(){
   requestAnimationFrame(render);
-  const bright=Number(document.getElementById("brightness").value)/5;
+  const brightness=Number(document.getElementById("brightness").value)/5;
   ctx.clearRect(0,0,width,height);
-  ctx.fillStyle=`rgba(2,8,16,${Math.max(.15,.55/bright)})`;
+  ctx.fillStyle=`rgba(2,8,16,${Math.max(.15,.55/brightness)})`;
   ctx.fillRect(0,0,width,height);
 
   for(const s of stars){
     ctx.fillStyle="rgba(110,220,255,.5)";
     ctx.fillRect(s.x*width,s.y*height,s.r,s.r);
   }
+
   const cx=width/2,cy=height/2;
   const color=document.getElementById("particleColor").value;
   const size=Number(document.getElementById("particleSize").value);
-  const sorted=particles.slice().sort((a,b)=>a.z-b.z);
 
-  for(const p of sorted){
+  for(const p of particles){
     if(!paused){
       p.x+=(p.tx-p.x)*.045;
       p.y+=(p.ty-p.y)*.045;
@@ -410,15 +466,16 @@ function render(){
         p.y+=Math.cos(p.phase)*.0015;
       }
     }
-    let x=p.x,y=p.y,z=p.z;
-    let yy=y*Math.cos(rotX)-z*Math.sin(rotX);
-    let zz=y*Math.sin(rotX)+z*Math.cos(rotX);
-    let xx=x*Math.cos(rotY)-zz*Math.sin(rotY);
-    zz=x*Math.sin(rotY)+zz*Math.cos(rotY);
+
+    const y=p.y*Math.cos(rotX)-p.z*Math.sin(rotX);
+    const z=p.y*Math.sin(rotX)+p.z*Math.cos(rotX);
+    const x=p.x*Math.cos(rotY)-z*Math.sin(rotY);
+    const zz=p.x*Math.sin(rotY)+z*Math.cos(rotY);
     const perspective=5/(5+zz);
-    const px=cx+xx*75*zoom*perspective;
-    const py=cy+yy*75*zoom*perspective;
-    const radius=Math.max(.5,size*perspective*(.65+Math.random()*.05));
+    const px=cx+x*75*zoom*perspective;
+    const py=cy+y*75*zoom*perspective;
+    const radius=Math.max(.5,size*perspective);
+
     ctx.globalAlpha=Math.max(.25,Math.min(1,perspective));
     ctx.shadowBlur=8;
     ctx.shadowColor=color;
@@ -427,21 +484,22 @@ function render(){
     ctx.arc(px,py,radius,0,Math.PI*2);
     ctx.fill();
   }
+
   ctx.globalAlpha=1;
   ctx.shadowBlur=0;
 
   // Vault outline
-  ctx.strokeStyle="rgba(53,193,226,.18)";
+  ctx.strokeStyle="rgba(53,193,226,.22)";
   ctx.lineWidth=1;
   const r=145*zoom;
   ctx.strokeRect(cx-r,cy-r,r*2,r*2);
 }
 render();
 
-/* ---------- STARTUP ---------- */
+/* ===== INITIALIZATION ===== */
 renderCatalog();
 updateUI();
-message("VAULT ONLINE // 10,000,000 NANOBOTS AVAILABLE");
+message("VAULT ONLINE // 10,000,000 UNITS AVAILABLE");
 </script>
 </body>
 </html>
